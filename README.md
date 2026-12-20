@@ -6,12 +6,14 @@ A biometric-style keystroke-rhythm authenticator built with pure Vanilla HTML, C
 
 ## Demo Video
 
-
-
-
+https://github.com/user-attachments/assets/0383403e-5952-4408-855f-17167436c5f2
 
 ## Screenshots
 
+<img width="1917" height="970" alt="Screenshot 2026-12-20 201857" src="https://github.com/user-attachments/assets/69ce9793-69d2-4b2e-bf24-bbb97482dbad" />
+<img width="1912" height="976" alt="Screenshot 2026-12-20 201838" src="https://github.com/user-attachments/assets/dd394ab8-c1fe-42e6-b47c-41224aed8125" />
+<img width="1917" height="971" alt="Screenshot 2026-12-20 201754" src="https://github.com/user-attachments/assets/b77af525-f289-41dc-8fd5-c3ffafb1e139" />
+<img width="1917" height="967" alt="Screenshot 2026-12-20 201736" src="https://github.com/user-attachments/assets/e538fad3-4e22-4dbd-b22a-62c587e836a6" />
 
 
 ### 1. Dashboard & Enrollment Complete
