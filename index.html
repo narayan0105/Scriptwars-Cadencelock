@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d12">
+  <title>CadenceLock — Rhythm Authentication</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">C</span><span>CADENCE<span class="accent">LOCK</span><small>RHYTHM AUTHENTICATION SYSTEM</small></span></a>
+    <div class="top-status"><span class="pulse"></span> SYSTEM ONLINE <span class="version">V1.0.26</span></div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow"><span class="tiny-dot"></span> SCRIPT WARS 2026 · TASK 01</div>
+      <h1>Your rhythm.<br><span class="gradient-text">Your identity.</span></h1>
+      <p>Authenticate with the unique cadence of your keystrokes. Enroll a rhythm profile, then verify it in real time.</p>
+    </section>
+
+    <section class="metrics">
+      <article class="metric-card"><span class="metric-label">PROFILE STATUS</span><strong id="profileStatus">NOT ENROLLED</strong><small id="profileHint">Complete enrollment to begin</small></article>
+      <article class="metric-card"><span class="metric-label">ENROLLMENT ROUNDS</span><strong id="roundMetric">0 <em>/ 3</em></strong><small>Successful captures</small></article>
+      <article class="metric-card"><span class="metric-label">LAST MATCH SCORE</span><strong id="lastMetric">—<em>%</em></strong><small>Most recent verification</small></article>
+    </section>
+
+    <div class="workspace">
+      <section class="panel enrollment">
+        <div class="panel-heading"><div><span class="step">01 / ENROLLMENT</span><h2>Create your rhythm profile</h2></div><span class="icon-box">⌁</span></div>
+        <p class="muted">Choose a passphrase and type it three times at your natural pace.</p>
+        <label for="enrollPhrase">YOUR PASSPHRASE</label>
+        <input id="enrollPhrase" type="password" autocomplete="off" placeholder="Enter a memorable passphrase" maxlength="40">
+        <div class="input-note">Minimum 4 characters · Spaces are allowed</div>
+        <div class="round-row"><span id="roundLabel">ROUND 1 OF 3</span><span id="roundCount">0 / 3 COMPLETE</span></div>
+        <div class="round-track"><div id="roundProgress"></div></div>
+        <div class="capture-box">
+          <div class="capture-top"><span class="live-indicator"></span><span id="enrollPrompt">READY TO CAPTURE</span><span class="capture-count" id="enrollCharCount">0 chars</span></div>
+          <input id="enrollInput" class="capture-input" type="text" autocomplete="off" placeholder="Type your passphrase here…" disabled>
+          <div class="capture-bottom"><span id="enrollFeedback">Enter a passphrase above to start.</span><span id="enrollGap">GAP: —</span></div>
+        </div>
+        <button id="enrollNext" class="button button-primary" disabled>START ENROLLMENT <span>→</span></button>
+        <button id="resetProfile" class="text-button">Reset / start over</button>
+      </section>
+
+      <section class="panel verify">
+        <div class="panel-heading"><div><span class="step">02 / AUTHENTICATION</span><h2>Unlock your session</h2></div><span class="icon-box">⌑</span></div>
+        <p class="muted">Type your passphrase using your enrolled rhythm to verify your identity.</p>
+        <label for="verifyInput">PASSPHRASE + RHYTHM</label>
+        <div class="verify-input-wrap"><input id="verifyInput" type="text" autocomplete="off" placeholder="Type to authenticate…" disabled><span id="verifyState">LOCKED</span></div>
+        <div class="setting-row"><div><label for="tolerance">RHYTHM TOLERANCE</label><small>Higher tolerance is more forgiving</small></div><strong id="toleranceValue">25%</strong></div>
+        <input id="tolerance" type="range" min="5" max="60" value="25" step="5">
+        <div class="range-labels"><span>STRICT · 5%</span><span>RELAXED · 60%</span></div>
+        <div class="setting-row mode-row"><div><label>COMPARISON MODE</label><small>Choose how typing speed is evaluated</small></div></div>
+        <div class="segmented"><button class="mode active" data-mode="strict">STRICT MS</button><button class="mode" data-mode="normalized">NORMALIZED</button></div>
+        <div id="resultBox" class="result-box neutral"><span class="result-symbol">⌑</span><div><strong id="resultTitle">SYSTEM LOCKED</strong><p id="resultText">Complete enrollment to enable authentication.</p></div><b id="scoreValue">—%</b></div>
+        <button id="clearVerify" class="button button-secondary" disabled>CLEAR ATTEMPT <span>↻</span></button>
+      </section>
+    </div>
+
+    <section class="panel cadence-panel">
+      <div class="panel-heading"><div><span class="step">03 / LIVE ANALYTICS</span><h2>Keystroke cadence</h2></div><span class="legend"><i class="expected-dot"></i> EXPECTED <i class="actual-dot"></i> ACTUAL</span></div>
+      <p class="muted">Each bar represents the time gap between consecutive characters.</p>
+      <div id="cadenceChart" class="chart-empty">Your cadence comparison will appear here after a verification attempt.</div>
+      <div class="chart-footer"><span id="chartSummary">0 INTERVALS CAPTURED</span><span>MEASURED WITH PERFORMANCE.NOW()</span></div>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="panel-heading"><div><span class="step">04 / AUDIT TRAIL</span><h2>Attempt history</h2></div><span class="history-count" id="historyCount">0 / 5</span></div>
+      <div id="historyList" class="history-empty">No authentication attempts recorded yet.</div>
+    </section>
+
+    <footer><span>CADENCELOCK <b>·</b> SCRIPT WARS 2026</span><span>VANILLA HTML · CSS · JAVASCRIPT</span></footer>
+  </main>
+</body>
+</html>
