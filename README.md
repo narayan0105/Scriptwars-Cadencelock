@@ -2,7 +2,8 @@
 
 A biometric-style keystroke-rhythm authenticator built with pure Vanilla HTML, CSS, and JavaScript for **Script Wars 2026 (Task #01)**. Instead of verifying only *what* passphrase you type, it verifies *how* you type it using high-resolution inter-key flight times measured with `performance.now()`.
 
-**Live Demo:** https://narayan0105.github.io/Scriptwars-Cadencelock/
+**Live Demo:** https://scriptwars-cadencelock-omega.vercel.app/
+**Repository:** https://narayan0105.github.io/Scriptwars-Cadencelock/
 
 ## Demo Video
 
